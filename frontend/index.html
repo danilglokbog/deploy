@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход - АРМ ИБ-службы</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <h1>🔐 АРМ ИБ-службы</h1>
+            <p class="subtitle">Вход в систему</p>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="lastName">Фамилия</label>
+                    <input type="text" id="lastName" name="lastName" required placeholder="Введите фамилию">
+                </div>
+                
+                <div class="form-group">
+                    <label for="firstName">Имя</label>
+                    <input type="text" id="firstName" name="firstName" required placeholder="Введите имя">
+                </div>
+                
+                <div class="form-group">
+                    <label for="middleName">Отчество</label>
+                    <input type="text" id="middleName" name="middleName" placeholder="Введите отчество (необязательно)">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Пароль</label>
+                    <input type="password" id="password" name="password" required placeholder="Введите пароль">
+                </div>
+                
+                <div id="errorMessage" class="error-message" style="display: none; color: #ef4444; margin-bottom: 16px; text-align: center;"></div>
+                
+                <button type="submit" class="btn btn-primary" id="loginBtn">Войти</button>
+            </form>
+            
+            <p style="text-align: center; margin-top: 24px; color: var(--text-secondary);">
+                Нет аккаунта? <a href="register.html" style="color: var(--primary);">Зарегистрироваться</a>
+            </p>
+        </div>
+    </div>
+    
+    <script src="api.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        // Redirect if already logged in
+        if (Auth.isAuthenticated()) {
+            window.location.href = 'dashboard.html';
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const lastName = document.getElementById('lastName').value.trim();
+            const firstName = document.getElementById('firstName').value.trim();
+            const middleName = document.getElementById('middleName').value.trim();
+            const password = document.getElementById('password').value;
+            
+            const errorEl = document.getElementById('errorMessage');
+            const loginBtn = document.getElementById('loginBtn');
+            
+            // Disable button
+            loginBtn.disabled = true;
+            loginBtn.textContent = 'Вход...';
+            errorEl.style.display = 'none';
+            
+            const result = await Auth.login(lastName, firstName, middleName, password);
+            
+            if (result.success) {
+                window.location.href = 'dashboard.html';
+            } else {
+                errorEl.textContent = result.error || 'Ошибка входа';
+                errorEl.style.display = 'block';
+                loginBtn.disabled = false;
+                loginBtn.textContent = 'Войти';
+            }
+        });
+    </script>
+</body>
+</html>

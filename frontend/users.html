@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пользователи - АРМ ИБ-службы</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>🔐 АРМ ИБ</h2>
+                <span>Служба безопасности</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="dashboard.html" class="nav-item">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+                    Панель
+                </a>
+                <a href="incidents.html" class="nav-item">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+                    Инциденты
+                </a>
+                <a href="assets.html" class="nav-item">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M2 5a2 2 0 012-2h12a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V5zm3.293 1.293a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 01-1.414-1.414L7.586 10 5.293 7.707a1 1 0 010-1.414zM11 12a1 1 0 100 2h3a1 1 0 100-2h-3z" clip-rule="evenodd"/></svg>
+                    Активы
+                </a>
+                <a href="reports.html" class="nav-item">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm2 10a1 1 0 10-2 0v3a1 1 0 102 0v-3zm2-3a1 1 0 011 1v5a1 1 0 11-2 0v-5a1 1 0 011-1zm4-1a1 1 0 10-2 0v7a1 1 0 102 0V8z" clip-rule="evenodd"/></svg>
+                    Отчёты
+                </a>
+                <a href="users.html" class="nav-item active">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20"><path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/></svg>
+                    Пользователи
+                </a>
+                <a href="audit.html" class="nav-item">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/></svg>
+                    Аудит
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">U</div>
+                    <div class="user-details">
+                        <div class="name">Пользователь</div>
+                        <div class="role">Роль</div>
+                    </div>
+                </div>
+                <button id="logoutBtn" class="btn btn-secondary btn-sm" style="width: 100%; margin-top: 12px;">Выйти</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <h1>Управление пользователями</h1>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <div class="filters">
+                        <input type="text" id="searchFilter" placeholder="Поиск по ФИО..." class="filter-input" oninput="applyFilters()">
+                        <select id="roleFilter" class="filter-select" onchange="applyFilters()">
+                            <option value="">Все роли</option>
+                            <option value="admin">Администратор</option>
+                            <option value="analyst">Аналитик</option>
+                            <option value="viewer">Наблюдатель</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div id="usersTable">
+                        <div class="loading"><div class="spinner"></div></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="api.js"></script>
+    <script src="auth.js"></script>
+    <script src="app.js"></script>
+    <script>
+        let allUsers = [];
+
+        document.addEventListener('DOMContentLoaded', async function() {
+            if (!App.init()) return;
+            
+            // Check admin access
+            if (!Auth.isAdmin()) {
+                document.getElementById('usersTable').innerHTML = '<div class="empty-state"><p>Доступ только для администраторов</p></div>';
+                return;
+            }
+            
+            await loadUsers();
+        });
+
+        async function loadUsers() {
+            const container = document.getElementById('usersTable');
+            const users = await API.getUsers();
+            
+            if (users.error) {
+                container.innerHTML = '<div class="empty-state"><p>Ошибка загрузки: ' + App.escapeHtml(users.error) + '</p></div>';
+                return;
+            }
+            
+            allUsers = Array.isArray(users) ? users : [];
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const search = document.getElementById('searchFilter').value.toLowerCase();
+            const role = document.getElementById('roleFilter').value;
+            
+            let filtered = allUsers.filter(function(user) {
+                const fio = [user.last_name, user.first_name, user.middle_name].filter(Boolean).join(' ').toLowerCase();
+                if (search && !fio.includes(search)) return false;
+                if (role && user.role !== role) return false;
+                return true;
+            });
+            
+            renderUsers(filtered);
+        }
+
+        function renderUsers(users) {
+            const container = document.getElementById('usersTable');
+            
+            if (users.length === 0) {
+                container.innerHTML = '<div class="empty-state"><p>Нет пользователей</p></div>';
+                return;
+            }
+            
+            const currentUser = Auth.getUser();
+            
+            let html = '<table><thead><tr><th>ФИО</th><th>Роль</th><th>Дата регистрации</th><th>Последний вход</th><th>Действия</th></tr></thead><tbody>';
+            
+            users.forEach(function(user) {
+                const fio = [user.last_name, user.first_name, user.middle_name].filter(Boolean).join(' ');
+                html += '<tr>';
+                html += '<td>' + App.escapeHtml(fio) + '</td>';
+                html += '<td>' + App.getRoleBadge(user.role) + '</td>';
+                html += '<td>' + App.formatShortDate(user.created_at) + '</td>';
+                html += '<td>' + App.formatShortDate(user.last_login) + '</td>';
+                html += '<td class="actions">';
+                if (user.id !== currentUser.id) {
+                    html += '<button class="btn btn-danger btn-sm" onclick="deleteUser(' + user.id + ')">Удалить</button>';
+                } else {
+                    html += '<span style="color: var(--text-secondary);">Это вы</span>';
+                }
+                html += '</td>';
+                html += '</tr>';
+            });
+            
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        }
+
+        async function deleteUser(id) {
+            if (!confirm('Удалить этого пользователя?')) return;
+            
+            const result = await API.deleteUser(id);
+            if (result.success) {
+                loadUsers();
+            } else {
+                alert('Ошибка: ' + (result.error || 'Не удалось удалить'));
+            }
+        }
+    </script>
+</body>
+</html>

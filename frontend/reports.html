@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отчёты - АРМ ИБ-службы</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>🔐 АРМ ИБ</h2>
+                <span>Служба безопасности</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="dashboard.html" class="nav-item">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+                    Панель
+                </a>
+                <a href="incidents.html" class="nav-item">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+                    Инциденты
+                </a>
+                <a href="assets.html" class="nav-item">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M2 5a2 2 0 012-2h12a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V5zm3.293 1.293a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 01-1.414-1.414L7.586 10 5.293 7.707a1 1 0 010-1.414zM11 12a1 1 0 100 2h3a1 1 0 100-2h-3z" clip-rule="evenodd"/></svg>
+                    Активы
+                </a>
+                <a href="reports.html" class="nav-item active">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm2 10a1 1 0 10-2 0v3a1 1 0 102 0v-3zm2-3a1 1 0 011 1v5a1 1 0 11-2 0v-5a1 1 0 011-1zm4-1a1 1 0 10-2 0v7a1 1 0 102 0V8z" clip-rule="evenodd"/></svg>
+                    Отчёты
+                </a>
+                <a href="users.html" class="nav-item">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20"><path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/></svg>
+                    Пользователи
+                </a>
+                <a href="audit.html" class="nav-item">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/></svg>
+                    Аудит
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">U</div>
+                    <div class="user-details">
+                        <div class="name">Пользователь</div>
+                        <div class="role">Роль</div>
+                    </div>
+                </div>
+                <button id="logoutBtn" class="btn btn-secondary btn-sm" style="width: 100%; margin-top: 12px;">Выйти</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <h1>Отчёты</h1>
+                <button class="btn btn-primary" onclick="showCreateModal()">+ Новый отчёт</button>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <div class="filters">
+                        <input type="text" id="searchFilter" placeholder="Поиск по названию..." class="filter-input" oninput="applyFilters()">
+                        <select id="typeFilter" class="filter-select" onchange="applyFilters()">
+                            <option value="">Все типы</option>
+                            <option value="incidents">По инцидентам</option>
+                            <option value="assets">По активам</option>
+                            <option value="audit">По аудиту</option>
+                            <option value="summary">Сводный</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div id="reportsTable">
+                        <div class="loading"><div class="spinner"></div></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Create Modal -->
+    <div class="modal-overlay" id="reportModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Новый отчёт</h2>
+                <button class="modal-close" onclick="hideModal()">&times;</button>
+            </div>
+            <form id="reportForm">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="title">Название</label>
+                        <input type="text" id="title" required placeholder="Название отчёта">
+                    </div>
+                    <div class="form-group">
+                        <label for="type">Тип отчёта</label>
+                        <select id="type">
+                            <option value="incidents">По инцидентам</option>
+                            <option value="assets">По активам</option>
+                            <option value="audit">По аудиту</option>
+                            <option value="summary">Сводный</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="content">Содержание</label>
+                        <textarea id="content" rows="5" placeholder="Текст отчёта"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="hideModal()">Отмена</button>
+                    <button type="submit" class="btn btn-primary">Создать</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- View Modal -->
+    <div class="modal-overlay" id="viewModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="viewTitle">Отчёт</h2>
+                <button class="modal-close" onclick="hideViewModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Тип:</strong> <span id="viewType"></span></p>
+                <p><strong>Автор:</strong> <span id="viewAuthor"></span></p>
+                <p><strong>Дата:</strong> <span id="viewDate"></span></p>
+                <hr style="border-color: var(--border); margin: 16px 0;">
+                <div id="viewContent" style="white-space: pre-wrap;"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="hideViewModal()">Закрыть</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="api.js"></script>
+    <script src="auth.js"></script>
+    <script src="app.js"></script>
+    <script>
+        let allReports = [];
+        const typeLabels = {
+            'incidents': 'По инцидентам',
+            'assets': 'По активам',
+            'audit': 'По аудиту',
+            'summary': 'Сводный'
+        };
+
+        document.addEventListener('DOMContentLoaded', async function() {
+            if (!App.init()) return;
+            await loadReports();
+        });
+
+        async function loadReports() {
+            const container = document.getElementById('reportsTable');
+            const reports = await API.getReports();
+            
+            if (reports.error) {
+                container.innerHTML = '<div class="empty-state"><p>Ошибка загрузки: ' + App.escapeHtml(reports.error) + '</p></div>';
+                return;
+            }
+            
+            allReports = Array.isArray(reports) ? reports : [];
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const search = document.getElementById('searchFilter').value.toLowerCase();
+            const type = document.getElementById('typeFilter').value;
+            
+            let filtered = allReports.filter(function(report) {
+                if (search && !report.title.toLowerCase().includes(search)) return false;
+                if (type && report.type !== type) return false;
+                return true;
+            });
+            
+            renderReports(filtered);
+        }
+
+        function renderReports(reports) {
+            const container = document.getElementById('reportsTable');
+            
+            if (reports.length === 0) {
+                container.innerHTML = '<div class="empty-state"><p>Нет отчётов</p></div>';
+                return;
+            }
+            
+            let html = '<table><thead><tr><th>Название</th><th>Тип</th><th>Автор</th><th>Дата</th><th>Действия</th></tr></thead><tbody>';
+            
+            reports.forEach(function(report) {
+                html += '<tr>';
+                html += '<td>' + App.escapeHtml(report.title) + '</td>';
+                html += '<td>' + (typeLabels[report.type] || report.type) + '</td>';
+                html += '<td>' + App.escapeHtml(report.creator_fio || '-') + '</td>';
+                html += '<td>' + App.formatShortDate(report.created_at) + '</td>';
+                html += '<td class="actions">';
+                html += '<button class="btn btn-secondary btn-sm" onclick="viewReport(' + report.id + ')">Просмотр</button> ';
+                if (Auth.isAdmin()) {
+                    html += '<button class="btn btn-danger btn-sm" onclick="deleteReport(' + report.id + ')">Удалить</button>';
+                }
+                html += '</td>';
+                html += '</tr>';
+            });
+            
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        }
+
+        function showCreateModal() {
+            document.getElementById('reportForm').reset();
+            document.getElementById('reportModal').classList.add('active');
+        }
+
+        function hideModal() {
+            document.getElementById('reportModal').classList.remove('active');
+        }
+
+        function viewReport(id) {
+            const report = allReports.find(function(r) { return r.id === id; });
+            if (!report) return;
+            
+            document.getElementById('viewTitle').textContent = report.title;
+            document.getElementById('viewType').textContent = typeLabels[report.type] || report.type;
+            document.getElementById('viewAuthor').textContent = report.creator_fio || '-';
+            document.getElementById('viewDate').textContent = App.formatDate(report.created_at);
+            document.getElementById('viewContent').textContent = report.content || 'Нет содержания';
+            document.getElementById('viewModal').classList.add('active');
+        }
+
+        function hideViewModal() {
+            document.getElementById('viewModal').classList.remove('active');
+        }
+
+        async function deleteReport(id) {
+            if (!confirm('Удалить этот отчёт?')) return;
+            
+            const result = await API.deleteReport(id);
+            if (result.success) {
+                loadReports();
+            } else {
+                alert('Ошибка: ' + (result.error || 'Не удалось удалить'));
+            }
+        }
+
+        document.getElementById('reportForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const data = {
+                title: document.getElementById('title').value,
+                type: document.getElementById('type').value,
+                content: document.getElementById('content').value
+            };
+            
+            const result = await API.createReport(data);
+            
+            if (result.success) {
+                hideModal();
+                loadReports();
+            } else {
+                alert('Ошибка: ' + (result.error || 'Не удалось создать'));
+            }
+        });
+    </script>
+</body>
+</html>

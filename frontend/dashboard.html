@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель управления - АРМ ИБ-службы</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>🔐 АРМ ИБ</h2>
+                <span>Служба безопасности</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="dashboard.html" class="nav-item active">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+                    Панель
+                </a>
+                <a href="incidents.html" class="nav-item">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+                    Инциденты
+                </a>
+                <a href="assets.html" class="nav-item">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M2 5a2 2 0 012-2h12a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V5zm3.293 1.293a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 01-1.414-1.414L7.586 10 5.293 7.707a1 1 0 010-1.414zM11 12a1 1 0 100 2h3a1 1 0 100-2h-3z" clip-rule="evenodd"/></svg>
+                    Активы
+                </a>
+                <a href="reports.html" class="nav-item">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm2 10a1 1 0 10-2 0v3a1 1 0 102 0v-3zm2-3a1 1 0 011 1v5a1 1 0 11-2 0v-5a1 1 0 011-1zm4-1a1 1 0 10-2 0v7a1 1 0 102 0V8z" clip-rule="evenodd"/></svg>
+                    Отчёты
+                </a>
+                <a href="users.html" class="nav-item">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20"><path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/></svg>
+                    Пользователи
+                </a>
+                <a href="audit.html" class="nav-item">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/></svg>
+                    Аудит
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">U</div>
+                    <div class="user-details">
+                        <div class="name">Пользователь</div>
+                        <div class="role">Роль</div>
+                    </div>
+                </div>
+                <button id="logoutBtn" class="btn btn-secondary btn-sm" style="width: 100%; margin-top: 12px;">Выйти</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <h1>Панель управления</h1>
+                <p>Обзор безопасности системы</p>
+            </div>
+            
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card critical">
+                    <div class="stat-icon">🔴</div>
+                    <div class="stat-value" id="criticalIncidents">0</div>
+                    <div class="stat-label">Критические инциденты</div>
+                </div>
+                <div class="stat-card warning">
+                    <div class="stat-icon">🟡</div>
+                    <div class="stat-value" id="openIncidents">0</div>
+                    <div class="stat-label">Открытые инциденты</div>
+                </div>
+                <div class="stat-card info">
+                    <div class="stat-icon">🔵</div>
+                    <div class="stat-value" id="inProgressIncidents">0</div>
+                    <div class="stat-label">В работе</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💻</div>
+                    <div class="stat-value" id="totalAssets">0</div>
+                    <div class="stat-label">Активы</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-value" id="totalUsers">0</div>
+                    <div class="stat-label">Пользователи</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-value" id="activitiesToday">0</div>
+                    <div class="stat-label">Активность сегодня</div>
+                </div>
+            </div>
+
+            <!-- Recent Data -->
+            <div class="content-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Последние инциденты</h2>
+                        <a href="incidents.html" class="btn btn-secondary btn-sm">Все инциденты</a>
+                    </div>
+                    <div class="card-body">
+                        <div id="recentIncidents">
+                            <div class="loading"><div class="spinner"></div></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Последние события</h2>
+                        <a href="audit.html" class="btn btn-secondary btn-sm">Весь аудит</a>
+                    </div>
+                    <div class="card-body">
+                        <div id="recentAudit">
+                            <div class="loading"><div class="spinner"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="api.js"></script>
+    <script src="auth.js"></script>
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async function() {
+            // Initialize app (checks auth, renders user info, setup logout)
+            if (!App.init()) return;
+            
+            // Load stats
+            const stats = await API.getStats();
+            if (!stats.error) {
+                document.getElementById('criticalIncidents').textContent = stats.critical_incidents || 0;
+                document.getElementById('openIncidents').textContent = stats.open_incidents || 0;
+                document.getElementById('inProgressIncidents').textContent = stats.in_progress_incidents || 0;
+                document.getElementById('totalAssets').textContent = stats.total_assets || 0;
+                document.getElementById('totalUsers').textContent = stats.total_users || 0;
+                document.getElementById('activitiesToday').textContent = stats.activities_today || 0;
+            }
+            
+            // Load recent incidents
+            const incidents = await API.getIncidents();
+            const incidentsContainer = document.getElementById('recentIncidents');
+            if (!incidents.error && Array.isArray(incidents) && incidents.length > 0) {
+                const recent = incidents.slice(0, 5);
+                let html = '<table><thead><tr><th>Название</th><th>Критичность</th><th>Статус</th></tr></thead><tbody>';
+                recent.forEach(function(inc) {
+                    html += '<tr>';
+                    html += '<td>' + App.escapeHtml(inc.title) + '</td>';
+                    html += '<td>' + App.getSeverityBadge(inc.severity) + '</td>';
+                    html += '<td>' + App.getStatusBadge(inc.status) + '</td>';
+                    html += '</tr>';
+                });
+                html += '</tbody></table>';
+                incidentsContainer.innerHTML = html;
+            } else {
+                incidentsContainer.innerHTML = '<div class="empty-state"><p>Нет инцидентов</p></div>';
+            }
+            
+            // Load recent audit (only for admins)
+            const user = Auth.getUser();
+            const auditContainer = document.getElementById('recentAudit');
+            if (user && user.role === 'admin') {
+                const audit = await API.getAuditLogs();
+                if (!audit.error && Array.isArray(audit) && audit.length > 0) {
+                    const recent = audit.slice(0, 5);
+                    let html = '<table><thead><tr><th>Пользователь</th><th>Действие</th><th>Время</th></tr></thead><tbody>';
+                    recent.forEach(function(log) {
+                        html += '<tr>';
+                        html += '<td>' + App.escapeHtml(log.user_fio || 'Система') + '</td>';
+                        html += '<td>' + App.escapeHtml(log.action) + '</td>';
+                        html += '<td>' + App.formatShortDate(log.created_at) + '</td>';
+                        html += '</tr>';
+                    });
+                    html += '</tbody></table>';
+                    auditContainer.innerHTML = html;
+                } else {
+                    auditContainer.innerHTML = '<div class="empty-state"><p>Нет событий</p></div>';
+                }
+            } else {
+                auditContainer.innerHTML = '<div class="empty-state"><p>Доступно только администраторам</p></div>';
+            }
+        });
+    </script>
+</body>
+</html>
